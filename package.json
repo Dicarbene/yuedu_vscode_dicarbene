@@ -1,0 +1,177 @@
+{
+  "name": "yuedu-vscode",
+  "displayName": "yuedu",
+  "description": "在 VS Code 状态栏中连接 Legado 阅读 App，低调阅读书架小说。",
+  "version": "0.1.0",
+  "publisher": "dicarbene",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:yuedu.connect",
+    "onCommand:yuedu.pickBook",
+    "onCommand:yuedu.nextSnippet",
+    "onCommand:yuedu.previousSnippet",
+    "onCommand:yuedu.nextChapter",
+    "onCommand:yuedu.previousChapter",
+    "onCommand:yuedu.toggleAutoTurn",
+    "onCommand:yuedu.pause",
+    "onCommand:yuedu.resume",
+    "onCommand:yuedu.hide",
+    "onCommand:yuedu.showCurrent",
+    "onCommand:yuedu.bossKey",
+    "onCommand:yuedu.jumpToPage",
+    "onCommand:yuedu.setJumpPage"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "yuedu",
+      "properties": {
+        "yuedu.httpBase": {
+          "type": "string",
+          "default": "http://127.0.0.1:1234/",
+          "description": "Legado 阅读 App Web 服务地址，例如 http://192.168.1.23:1234/"
+        },
+        "yuedu.snippetLength": {
+          "type": "number",
+          "default": 28,
+          "minimum": 8,
+          "maximum": 80,
+          "description": "状态栏每次显示的正文字符数。"
+        },
+        "yuedu.autoTurnSeconds": {
+          "type": "number",
+          "default": 8,
+          "minimum": 2,
+          "maximum": 120,
+          "description": "自动翻页间隔秒数。"
+        },
+        "yuedu.stealthLabel": {
+          "type": "string",
+          "default": "$(sync~spin) Indexing",
+          "description": "暂停或隐藏阅读内容时显示在状态栏的伪装文本。"
+        },
+        "yuedu.statusAlignment": {
+          "type": "string",
+          "default": "left",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "description": "状态栏位置。"
+        },
+        "yuedu.statusPriority": {
+          "type": "number",
+          "default": 99,
+          "description": "状态栏优先级，数字越大越靠左或靠前。"
+        },
+        "yuedu.saveProgress": {
+          "type": "boolean",
+          "default": true,
+          "description": "切换片段或章节时将阅读进度写回 Legado。"
+        },
+        "yuedu.jumpPage": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "Ctrl+Alt+; 跳转到的页码。0 表示未设置，不启用跳转快捷键。"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "yuedu.bossKey",
+        "title": "yuedu: 老板键"
+      },
+      {
+        "command": "yuedu.connect",
+        "title": "yuedu: 连接 Legado"
+      },
+      {
+        "command": "yuedu.pickBook",
+        "title": "yuedu: 选择书架书籍"
+      },
+      {
+        "command": "yuedu.nextSnippet",
+        "title": "yuedu: 下一页"
+      },
+      {
+        "command": "yuedu.previousSnippet",
+        "title": "yuedu: 上一页"
+      },
+      {
+        "command": "yuedu.nextChapter",
+        "title": "yuedu: 下一章"
+      },
+      {
+        "command": "yuedu.previousChapter",
+        "title": "yuedu: 上一章"
+      },
+      {
+        "command": "yuedu.toggleAutoTurn",
+        "title": "yuedu: 切换自动翻页"
+      },
+      {
+        "command": "yuedu.pause",
+        "title": "yuedu: 暂停并伪装"
+      },
+      {
+        "command": "yuedu.resume",
+        "title": "yuedu: 恢复显示"
+      },
+      {
+        "command": "yuedu.hide",
+        "title": "yuedu: 隐藏状态栏"
+      },
+      {
+        "command": "yuedu.showCurrent",
+        "title": "yuedu: 显示当前阅读"
+      },
+      {
+        "command": "yuedu.jumpToPage",
+        "title": "yuedu: 跳转"
+      },
+      {
+        "command": "yuedu.setJumpPage",
+        "title": "yuedu: 设置跳转页"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "yuedu.bossKey",
+        "key": "ctrl+m"
+      },
+      {
+        "command": "yuedu.previousSnippet",
+        "key": "ctrl+alt+,",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "yuedu.nextSnippet",
+        "key": "ctrl+alt+.",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "yuedu.jumpToPage",
+        "key": "ctrl+alt+;",
+        "when": "editorTextFocus && config.yuedu.jumpPage >= 1"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.7.3"
+  },
+  "license": "MIT"
+}
